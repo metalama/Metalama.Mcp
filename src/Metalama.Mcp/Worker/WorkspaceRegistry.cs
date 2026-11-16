@@ -3,7 +3,7 @@
 // Refer to LICENSE.md in the repository root for complete details.
 
 using Metalama.Framework.Workspaces;
-using Metalama.Framework.Workspaces.Navigation.Links;
+using Metalama.Introspection.Navigation.Links;
 using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;

@@ -4,8 +4,8 @@
 
 using Metalama.Framework.Introspection;
 using Metalama.Framework.Workspaces;
-using Metalama.Framework.Workspaces.Navigation.Links;
-using Metalama.Framework.Workspaces.Navigation.Results;
+using Metalama.Introspection.Navigation.Links;
+using Metalama.Introspection.Navigation.Results;
 using Metalama.Mcp.Protocol;
 using Metalama.Mcp.Rendering;
 using System;

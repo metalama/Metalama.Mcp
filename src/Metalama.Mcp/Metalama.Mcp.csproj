@@ -32,7 +32,7 @@
         <PackageReference Include="Metalama.Extensions.Metrics" />
         <PackageReference Include="Metalama.Framework.Sdk" ExcludeAssets="build;buildTransitive" />
         <PackageReference Include="JetBrains.Annotations" PrivateAssets="all" />
-        <ProjectReference Include="..\Metalama.Framework.Workspaces.Navigation\Metalama.Framework.Workspaces.Navigation.csproj" />
+        <ProjectReference Include="..\Metalama.Introspection.Navigation\Metalama.Introspection.Navigation.csproj" />
 
         <!-- Queries are compiled with the Roslyn version that the workspace loads. -->
         <PackageReference Include="Microsoft.CodeAnalysis.CSharp" VersionOverride="$(RoslynMaxVersion)" />
