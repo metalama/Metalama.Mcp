@@ -4,7 +4,7 @@
     <ManagePackageVersionsCentrally>true</ManagePackageVersionsCentrally>
   </PropertyGroup>
   <PropertyGroup>
-    <PostSharpEngineeringVersion Condition="'$(PostSharpEngineeringVersion)'==''">2023.2.506</PostSharpEngineeringVersion>
+    <PostSharpEngineeringVersion Condition="'$(PostSharpEngineeringVersion)'==''">2023.2.507</PostSharpEngineeringVersion>
 
     <!-- RoslynMaxVersion is the version of Roslyn that Metalama.Framework.Workspaces references. It is not set here: the
          Metalama product exports it from its own Directory.Packages.props (see ExportedProperties in eng/src/Program.cs
