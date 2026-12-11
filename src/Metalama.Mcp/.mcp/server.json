@@ -6,9 +6,9 @@
   "version": "__PACKAGE_VERSION__",
   "websiteUrl": "https://doc.postsharp.net/metalama/preview/conceptual/introspection/mcp-server",
   "repository": {
-    "url": "https://github.com/metalama/Metalama",
+    "url": "https://github.com/metalama/Metalama.Mcp",
     "source": "github",
-    "subfolder": "Metalama.Introspection/src/Metalama.Mcp"
+    "subfolder": "src/Metalama.Mcp"
   },
   "packages": [
     {
