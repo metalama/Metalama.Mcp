@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.metalama/metalama-mcp",
   "title": "Metalama MCP Server",
   "description": "Lets AI coding agents explore any C# project or solution by querying the compiler's semantic model.",
@@ -13,9 +13,10 @@
   "packages": [
     {
       "registryType": "nuget",
-      "registryBaseUrl": "https://api.nuget.org",
+      "registryBaseUrl": "https://api.nuget.org/v3/index.json",
       "identifier": "Metalama.Mcp",
       "version": "__PACKAGE_VERSION__",
+      "runtimeHint": "dnx",
       "transport": {
         "type": "stdio"
       },

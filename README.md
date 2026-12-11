@@ -6,8 +6,76 @@
 explore any C# project or solution by running C# queries over the Metalama code model and introspection API. It is
 published on NuGet as the `Metalama.Mcp` .NET tool, whose command is `metalama-mcp`.
 
-See [src/Metalama.Mcp/README.md](src/Metalama.Mcp/README.md), which is also the readme of the package, for installation and
-usage, and the [documentation](https://doc.postsharp.net/metalama/preview/conceptual/introspection/mcp-server).
+The server requires the .NET 10 SDK or later. See [src/Metalama.Mcp/README.md](src/Metalama.Mcp/README.md), which is also the
+readme of the package, for the options, tools, security and telemetry of the server, and the
+[documentation](https://doc.postsharp.net/metalama/preview/conceptual/introspection/mcp-server).
+
+Its name in the [MCP Registry](https://registry.modelcontextprotocol.io) is `io.github.metalama/metalama-mcp`.
+
+## Installation
+
+The server is the `Metalama.Mcp` package on NuGet. MCP clients start it with `dnx`, which comes with the .NET 10 SDK and
+downloads the package on first use. The `--yes` option of `dnx` accepts the download without a prompt, which an MCP client
+cannot answer.
+
+While Metalama 2027.0 is in preview, only prerelease versions of the package exist, and `dnx` ignores them by default. Until
+the stable release, add `--prerelease` after `Metalama.Mcp` in each of the configurations below.
+
+Options of the server go after `--`, for example `dnx Metalama.Mcp --yes -- --no-http`.
+
+### Claude Code
+
+```
+claude mcp add metalama -- dnx Metalama.Mcp --yes
+```
+
+### Visual Studio Code and GitHub Copilot
+
+Add the server to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "metalama": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
+
+### Visual Studio
+
+Add the same configuration to `.mcp.json` in the directory of your solution, or to `%USERPROFILE%\.mcp.json` for every
+solution:
+
+```json
+{
+  "servers": {
+    "metalama": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
+
+```json
+{
+  "mcpServers": {
+    "metalama": {
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
 
 ## Repository
 

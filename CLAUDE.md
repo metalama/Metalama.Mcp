@@ -30,6 +30,12 @@ A change that needs a new API of `Metalama.Introspection.Navigation` is made in 
 
 The product is in lockstep with Metalama: same version numbers, bumped and released through Metalama.Consolidated. Do not bump it on its own.
 
+## MCP Registry
+
+The server is `io.github.metalama/metalama-mcp` in the official MCP Registry, an upstream source for other directories, such as the GitHub MCP Registry. The registry verifies the package through the `<!-- mcp-name: io.github.metalama/metalama-mcp -->` line of `src/Metalama.Mcp/README.md`: never remove it. `.mcp/server.json` follows the current schema of the registry, and its `registryBaseUrl` must be `https://api.nuget.org/v3/index.json`, or the publication is rejected.
+
+The deployment does not publish to the registry yet. After a release is on nuget.org, an Owner of the `metalama` GitHub organization runs `eng/Publish-McpRegistry.ps1 -Version <version>`. It needs `mcp-publisher`; see the script header.
+
 ## Building and Testing
 
 - `Build.ps1 build` builds and packs; the package is in `artifacts/publish/private` (`artifacts/publish/public` for a public build).

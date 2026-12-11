@@ -77,7 +77,7 @@ internal sealed class CommandLineOptions
 
                 case "--help" or "-h":
                     options.Error =
-                        $"Usage: metalama-mcp [{TimeoutOption} <seconds>] [{EditorLinkOption} <template>|none] [{NoHttpOption}]\n\nA local MCP server that communicates over stdio only. Results in the html format are served on a random loopback port, unless {NoHttpOption} is given. Register it with an MCP client, for example:\n  claude mcp add metalama -- dnx Metalama.Mcp";
+                        $"Usage: metalama-mcp [{TimeoutOption} <seconds>] [{EditorLinkOption} <template>|none] [{NoHttpOption}]\n\nA local MCP server that communicates over stdio only. Results in the html format are served on a random loopback port, unless {NoHttpOption} is given. Register it with an MCP client, for example:\n  claude mcp add metalama -- dnx Metalama.Mcp --yes";
 
                     break;
 

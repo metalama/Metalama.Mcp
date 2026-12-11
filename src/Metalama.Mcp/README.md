@@ -1,5 +1,7 @@
 ![Metalama by PostSharp](https://raw.githubusercontent.com/metalama/.github/HEAD/images/metalama.svg)
 
+<!-- mcp-name: io.github.metalama/metalama-mcp -->
+
 `Metalama.Mcp` is a local [Model Context Protocol](https://modelcontextprotocol.io) (MCP) server that lets AI coding agents
 explore any C# project or solution, whether or not it uses Metalama Framework. The agent loads a project or solution once. It
 then runs C# queries over the semantic model of the compiler to answer questions about types, members, inheritance and
@@ -29,17 +31,79 @@ The server requires the .NET 10 SDK or later.
 
 ## Installation
 
-Register the server with your MCP client. For Claude Code:
+The server is the `Metalama.Mcp` package on NuGet. MCP clients start it with `dnx`, which comes with the .NET 10 SDK and
+downloads the package on first use. The `--yes` option of `dnx` accepts the download without a prompt, which an MCP client
+cannot answer.
+
+While Metalama 2027.0 is in preview, only prerelease versions of the package exist, and `dnx` ignores them by default. Until
+the stable release, add `--prerelease` after `Metalama.Mcp` in each of the configurations below.
+
+Options of the server go after `--`, for example `dnx Metalama.Mcp --yes -- --no-http`.
+
+### Claude Code
 
 ```
-claude mcp add metalama -- dnx Metalama.Mcp
+claude mcp add metalama -- dnx Metalama.Mcp --yes
 ```
 
-Or install it as a tool with `dotnet tool install -g Metalama.Mcp` and register the `metalama-mcp` command:
+### Visual Studio Code and GitHub Copilot
+
+Add the server to `.vscode/mcp.json` in your workspace:
+
+```json
+{
+  "servers": {
+    "metalama": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
+
+### Visual Studio
+
+Add the same configuration to `.mcp.json` in the directory of your solution, or to `%USERPROFILE%\.mcp.json` for every
+solution:
+
+```json
+{
+  "servers": {
+    "metalama": {
+      "type": "stdio",
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
+
+### Cursor
+
+Add the server to `.cursor/mcp.json` in your project, or to `~/.cursor/mcp.json` for every project:
+
+```json
+{
+  "mcpServers": {
+    "metalama": {
+      "command": "dnx",
+      "args": [ "Metalama.Mcp", "--yes" ]
+    }
+  }
+}
+```
+
+### Installing the tool
+
+Instead of `dnx`, you can install the tool once with `dotnet tool install -g Metalama.Mcp` and use the `metalama-mcp`
+command, for example:
 
 ```
 claude mcp add metalama -- metalama-mcp
 ```
+
+### Working directory and browser view
 
 Start the agent from the directory of your repository, because the server resolves relative paths against its working
 directory.
@@ -50,7 +114,8 @@ To view results in a browser, trust the ASP.NET Core development certificate onc
 dotnet dev-certs https --trust
 ```
 
-Options:
+### Server options
+
 
 * `--no-http`: never start the HTTPS server that shows html results. The server then never listens on any port.
 * `--timeout <seconds>`: the default soft timeout of a query. The worker process is stopped after twice this time.
