@@ -20,7 +20,7 @@ A single product, `Metalama.Mcp` (the `metalama-mcp` .NET tool), with a single s
 - `eng/src/Program.cs`: the product definition.
 
 **Related repos** (in `..`):
-- `Metalama`: provides `Metalama.Framework.Workspaces`, `Metalama.Introspection.Navigation` (shared with Metalama.LinqPad, which grants `InternalsVisibleTo` to `metalama-mcp` and `Metalama.Mcp.Tests`) and the Roslyn version (`RoslynMaxVersion`, exported by the Metalama product).
+- `Metalama`: provides `Metalama.Framework.Workspaces`, `Metalama.Introspection.Navigation` (shared with Metalama.LinqPad; Mcp uses its public API only, and only the tests may get `InternalsVisibleTo`) and the Roslyn version (`RoslynMaxVersion`, exported by the Metalama product).
 - `PostSharp.Engineering`: build orchestration SDK.
 - `Metalama.Documentation`: conceptual documentation, including the MCP server article.
 
