@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.12-rc</MetalamaVersion>
+    <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.8-rc</MetalamaCompilerVersion>
+  </PropertyGroup>
+</Project>

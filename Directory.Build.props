@@ -1,0 +1,39 @@
+<Project>
+
+    <PropertyGroup>
+        <RepoDirectory>$(MSBuildThisFileDirectory)</RepoDirectory>
+        <RepoKind>GitHub</RepoKind> <!-- Valid values: AzureRepos | GitHub -->
+    </PropertyGroup>
+
+    <!-- We don't want nullability warnings in the Release build since the inlining AssertNotNull creates issues to analyzers. -->
+    <PropertyGroup Condition="'$(Configuration)'=='Release'">
+        <DisableCodeQuality>True</DisableCodeQuality>
+    </PropertyGroup>
+
+    <Import Project="eng\Versions.props"/>
+    <Import Project="eng\Packaging.props"/>
+    <Import Sdk="PostSharp.Engineering.Sdk" Project="BuildOptions.props"/>
+    <Import Sdk="PostSharp.Engineering.Sdk" Project="StrongName.props"/>
+    <Import Sdk="PostSharp.Engineering.Sdk" Project="SourceLink.props"/>
+
+    <PropertyGroup>
+        <SuppressNETCoreSdkPreviewMessage>True</SuppressNETCoreSdkPreviewMessage>
+
+        <!-- Required by IDE0005 (unnecessary using directive) to be reported on build. The missing documentation
+             warnings are suppressed by CodeQuality.targets of PostSharp.Engineering. -->
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+        <!-- Disabling new features while the SDK is not stable:
+           - IDE0032: change to automatic property (with field keyword)
+           - IDE0031: simplify null-conditional assignment
+        -->
+        <NoWarn>$(NoWarn);IDE0032;IDE0031</NoWarn>
+
+        <!-- The tests are written with xunit.v3 and are run by VSTest (xunit.runner.visualstudio), because the build
+             runs 'dotnet test' in its VSTest mode. xunit.v3 declares a test project to be a Microsoft.Testing.Platform
+             application by default, and the .NET 10 SDK refuses such a project in the VSTest mode. The property has
+             no effect on a project that does not reference xunit.v3. -->
+        <IsTestingPlatformApplication>false</IsTestingPlatformApplication>
+    </PropertyGroup>
+
+</Project>
