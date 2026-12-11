@@ -10,7 +10,6 @@ using Metalama.Mcp.Rendering;
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Http;
-using Microsoft.AspNetCore.Server.Kestrel.Core;
 using System;
 using System.Globalization;
 using System.IO;

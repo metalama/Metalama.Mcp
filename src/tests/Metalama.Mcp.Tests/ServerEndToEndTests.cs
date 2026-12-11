@@ -69,8 +69,8 @@ public sealed class ServerEndToEndTests
 
         static string[]? GetVisibility( McpClientTool tool ) => tool.ProtocolTool.Meta?["ui"]?["visibility"]?.AsArray().Select( v => v!.GetValue<string>() ).ToArray();
 
-        Assert.Equal( ["model"], GetVisibility( tools.Single( t => t.Name == "query" ) ) );
-        Assert.Equal( ["model", "app"], GetVisibility( tools.Single( t => t.Name == "open" ) ) );
+        Assert.Equal( ["model"], GetVisibility( tools.Single( t => t.Name == "query" ) )! );
+        Assert.Equal( ["model", "app"], GetVisibility( tools.Single( t => t.Name == "open" ) )! );
     }
 
     [Fact]

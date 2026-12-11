@@ -19,12 +19,12 @@ internal static class DevelopmentCertificate
     /// <summary>
     /// The extension that marks the ASP.NET Core development certificate.
     /// </summary>
-    private const string DevelopmentCertificateOid = "1.3.6.1.4.1.311.84.1.1";
+    private const string _developmentCertificateOid = "1.3.6.1.4.1.311.84.1.1";
 
     /// <summary>
     /// A test-only override: the path of a PFX file, or <c>missing</c> to act as if there were no development certificate.
     /// </summary>
-    private const string TestCertificateVariable = "METALAMA_MCP_TEST_CERTIFICATE";
+    private const string _testCertificateVariable = "METALAMA_MCP_TEST_CERTIFICATE";
 
     public const string MissingMessage =
         "The html format serves the result on https://localhost and needs the trusted ASP.NET Core development certificate, which was not found. "
@@ -32,7 +32,7 @@ internal static class DevelopmentCertificate
 
     public static bool TryGet( [NotNullWhen( true )] out X509Certificate2? certificate, [NotNullWhen( false )] out string? error )
     {
-        var testCertificate = Environment.GetEnvironmentVariable( TestCertificateVariable );
+        var testCertificate = Environment.GetEnvironmentVariable( _testCertificateVariable );
 
         if ( !string.IsNullOrEmpty( testCertificate ) )
         {
@@ -58,7 +58,7 @@ internal static class DevelopmentCertificate
             var now = DateTime.Now;
 
             var candidate = store.Certificates
-                .Where( c => c.HasPrivateKey && c.NotBefore <= now && now < c.NotAfter && c.Extensions.Any( e => e.Oid?.Value == DevelopmentCertificateOid ) )
+                .Where( c => c.HasPrivateKey && c.NotBefore <= now && now < c.NotAfter && c.Extensions.Any( e => e.Oid?.Value == _developmentCertificateOid ) )
                 .MaxBy( c => c.NotAfter );
 
             // On Windows, a certificate that is not in the trusted root store makes the browser show a warning. On other
