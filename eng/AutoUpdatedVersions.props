@@ -1,6 +1,9 @@
 <Project>
   <PropertyGroup>
-    <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.12-rc</MetalamaVersion>
-    <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.8-rc</MetalamaCompilerVersion>
+    <MetalamaVersion Condition="'$(MetalamaVersion)' == ''">2027.0.13-rc</MetalamaVersion>
+    <MetalamaCompilerVersion Condition="'$(MetalamaCompilerVersion)' == ''">2027.0.9-rc</MetalamaCompilerVersion>
+    <BackstageVersion Condition="'$(BackstageVersion)' == ''">2027.0.14-rc</BackstageVersion>
+    <MetalamaMcpReleaseVersion>2027.0.12-rc</MetalamaMcpReleaseVersion>
+    <MetalamaMcpReleaseMainVersion>2027.0.12</MetalamaMcpReleaseMainVersion>
   </PropertyGroup>
 </Project>
